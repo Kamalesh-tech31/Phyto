@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Phyto</string>
+    <string name="title_activity_main">Phyto</string>
+    <string name="package_name">com.teamfrontier.phyto</string>
+    <string name="custom_url_scheme">com.teamfrontier.phyto</string>
+</resources>

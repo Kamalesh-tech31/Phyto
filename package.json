@@ -12,6 +12,8 @@
     "checks": "node scripts/checks.js"
   },
   "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource/newsreader": "^5.3.0",
     "@fontsource/noto-sans-devanagari": "^5.3.0",
@@ -32,6 +34,8 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
