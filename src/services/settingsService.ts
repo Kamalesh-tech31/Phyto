@@ -21,7 +21,7 @@ export function getDefaultSettings(): PhytoSettings {
   return {
     language: 'en',
     textSize: 'default',
-    theme: getSystemPreferredTheme(),
+    theme: 'light',
   };
 }
 
@@ -33,7 +33,7 @@ export function readStoredSettings(): PhytoSettings {
 
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (!raw) {
-      // First launch (no saved choice): start with OS prefers-color-scheme and save it
+      // First launch (no saved choice): start with Light theme and save it
       const initial = getDefaultSettings();
       writeStoredSettings(initial);
       return initial;
@@ -52,12 +52,12 @@ export function readStoredSettings(): PhytoSettings {
       needsSave = true;
     }
 
-    // Handle theme: resolve older 'system' or invalid once to OS preference
+    // Handle theme: resolve older 'system' or invalid once to Light
     let theme: ThemeMode;
     if (parsed.theme === 'light' || parsed.theme === 'dark') {
       theme = parsed.theme;
     } else {
-      theme = getSystemPreferredTheme();
+      theme = 'light';
       needsSave = true;
     }
 
@@ -141,7 +141,7 @@ export function updateSettings(partial: Partial<PhytoSettings>): void {
 }
 
 export function resetSettingsToDefault(): void {
-  // Resets theme to the OS-matching light or dark, text size to Default, and language to English
+  // Resets theme to Light, text size to Default, and language to English
   memorySettings = getDefaultSettings();
   applySettingsToDOM(memorySettings);
   writeStoredSettings(memorySettings);

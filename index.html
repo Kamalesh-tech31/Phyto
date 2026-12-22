@@ -26,7 +26,7 @@
           var settings = saved ? JSON.parse(saved) : null;
           var theme = settings && settings.theme;
           if (theme !== 'light' && theme !== 'dark') {
-            theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            theme = 'light';
             if (settings) {
               settings.theme = theme;
               localStorage.setItem('phyto_settings', JSON.stringify(settings));
